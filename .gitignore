@@ -1,0 +1,39 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.local
+*.pem
+
+# Datasets and model artifacts
+ml/data/raw/
+ml/data/processed/
+ml/checkpoints/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/

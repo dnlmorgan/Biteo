@@ -2,51 +2,42 @@
 
 ## Current phase
 
-**Phase 0 — Project Setup**
+**Phase 1 — PyTorch and Computer Vision Foundations**
 
 ## Completed milestones
 
-- Inspected workspace, Git remote, and local toolchain.
-- Confirmed empty GitHub repo at `https://github.com/dnlmorgan/Biteo`.
-- Added persistent project instructions and ignore/env templates.
-- Created `.venv` with Python 3.12.10.
-- Installed CPU PyTorch 2.16.0, Torchvision 0.29.2, NumPy 2.5.5, Pillow 13.0.0, Matplotlib 3.11.2.
+- Phase 0: repo foundation, `.venv`, CPU PyTorch stack, initial commit pushed to GitHub.
+- Phase 1 (partial): tensor ranks and image tensor layout (`HWC` → `CHW` → batch `NCHW`).
 
 ## Current functionality
 
-No application features yet. Repository foundation only.
+- `ml/src/explore_tensors.py` creates a tiny RGB sample, prints tensor/image shapes, and saves a comparison plot under `ml/outputs/` (gitignored).
 
 ## Important technical decisions
 
-- Use the existing local repo and `origin` remote; do not create a second repository.
-- Use `python` 3.12, not `python3` or the broken `py` launcher.
-- Isolate Python packages in `.venv`.
+- Use the existing local repo and `origin` remote.
+- Use `python` 3.12 and `.venv`.
 - Train on CPU for now: Intel Arc 140V, no CUDA.
-- Keep datasets, checkpoints, `.env`, and `.venv` out of Git.
+- Keep datasets, checkpoints, `.env`, `.venv`, and `ml/outputs/` out of Git.
+- Pillow/NumPy images are `HWC` `uint8`; PyTorch models expect `NCHW` `float32`.
 - Build ML inference before FastAPI and Next.js.
 
 ## Relevant files
 
-- `AGENTS.md` — project instructions
-- `docs/PROJECT_STATUS.md` — session continuity
-- `.gitignore`, `.env.example`, `README.md`
-- `requirements.txt` — Phase 0/1 Python packages
-- `.venv/` — local only, not committed
+- `AGENTS.md`, `docs/PROJECT_STATUS.md`, `README.md`, `requirements.txt`
+- `ml/src/explore_tensors.py`
 
 ## Tests performed
 
-- Environment inspection: Python, Node, npm, Git, GPU, GitHub remote.
-- `.venv` import check: torch, torchvision, numpy, pillow, matplotlib.
-- Sample tensor `torch.zeros(2, 3)` → shape `(2, 3)`, dtype `float32`.
-- Confirmed `.venv/` and `.env` are gitignored.
+- `python ml/src/explore_tensors.py`
+- Observed shapes: image `(6, 8, 3)`, CHW `(3, 6, 8)`, batch `(1, 3, 6, 8)`
 
 ## Known bugs and limitations
 
-- `python3` points at a broken OSGeo4W install.
-- `py` launcher points at a missing path.
-- Global Python has some packages; Biteo should use `.venv` only.
-- No NVIDIA GPU; training will be slower on CPU.
+- `python3` and `py` are unreliable on this machine.
+- No CUDA GPU.
+- No real food images or model inference yet.
 
 ## Next recommended task
 
-Phase 1: PyTorch and computer vision foundations — tensors, image tensors, and a first look at pretrained EfficientNet-B0. Do not download Food-101 yet.
+Load a real image, apply basic preprocessing (resize, tensor conversion, normalization), and visualize the result. Still no Food-101 download and no EfficientNet training.

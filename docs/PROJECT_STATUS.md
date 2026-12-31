@@ -6,42 +6,31 @@
 
 ## Completed milestones
 
-- Phase 0: repo foundation, `.venv`, CPU PyTorch stack.
-- Phase 1: tensors, image preprocessing, pretrained EfficientNet-B0 ImageNet inference.
-- Phase 2 (partial): Food-101 downloaded and inspected. Usage notes in `docs/FOOD101.md`.
+- Phase 0–1: repo, venv, tensors, preprocessing, EfficientNet-B0 inspection.
+- Food-101 downloaded and inspected (`docs/FOOD101.md`).
+- Filtered loaders for 12 classes: train/val from official train only; official test kept separate.
 
 ## Current functionality
 
-- Phase 1 lab scripts under `ml/src/`.
-- `ml/src/inspect_food101.py` downloads Food-101 into `ml/data/raw/` and prints classes, split sizes, and a sample grid.
+- `ml/src/dataset.py` builds train/val/test DataLoaders and remaps labels to `0..11`.
+- Train transforms: random crop + flip. Val/test: resize + center crop. Both use ImageNet normalize.
 
 ## Important technical decisions
 
-- Use `python` 3.12 and `.venv`. Train on CPU for now.
-- Keep datasets, checkpoints, `.env`, `.venv`, and `ml/outputs/` out of Git.
-- EfficientNet-B0 input: 224×224, ImageNet mean/std.
-- Food-101 official split: 75,750 train / 25,250 test. Test split stays untouched.
-- Validation, when needed, comes only from the training split.
-- Food-101 images are not redistributed; see `docs/FOOD101.md`.
-
-## Relevant files
-
-- `docs/FOOD101.md`
-- `ml/src/inspect_food101.py`
-- Local only: `ml/data/raw/food-101/`
+- Classes: pizza, hamburger, sushi, tacos, ramen, caesar_salad, french_fries, ice_cream, pancakes, waffles, donuts, steak.
+- Split sizes: train 7200, val 1800, test 3000.
+- Batch shape: `[32, 3, 224, 224]`.
+- CPU training later. Dataset stays gitignored.
 
 ## Tests performed
 
-- `python ml/src/inspect_food101.py`
-- Observed 101 classes, 1,000 images per class folder, train 75,750, test 25,250.
+- `python ml/src/dataset.py` → train=7200 val=1800 test=3000, batch `(32, 3, 224, 224)`.
 
-## Known bugs and limitations
+## Known limitations
 
-- No CUDA GPU.
-- Initial Biteo categories are not chosen yet.
-- No Food-101 training loaders yet.
-- `food-101.tar.gz` (~5 GB) remains beside the extracted folder.
+- No CUDA. No Biteo training yet.
+- `food-101.tar.gz` (~5 GB) still on disk.
 
 ## Next recommended task
 
-Choose 10–15 initial categories from the inspected class list, then build a filtered train/validation/test loader. Do not train yet.
+Phase 3: replace EfficientNet-B0 classifier head and train on the frozen backbone. Do not start until this loader commit is approved.

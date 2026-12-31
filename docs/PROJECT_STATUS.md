@@ -2,35 +2,24 @@
 
 ## Current phase
 
-**Phase 2 — Dataset Preparation**
+**Phase 3 — Model Training**
 
 ## Completed milestones
 
-- Phase 0–1: repo, venv, tensors, preprocessing, EfficientNet-B0 inspection.
-- Food-101 downloaded and inspected (`docs/FOOD101.md`).
-- Filtered loaders for 12 classes: train/val from official train only; official test kept separate.
+- Phases 0–2: setup, foundations, Food-101 loaders for 12 classes.
+- Phase 3 (partial): replaced EfficientNet-B0 head and trained the frozen backbone for 3 epochs.
 
 ## Current functionality
 
-- `ml/src/dataset.py` builds train/val/test DataLoaders and remaps labels to `0..11`.
-- Train transforms: random crop + flip. Val/test: resize + center crop. Both use ImageNet normalize.
+- `ml/src/model.py` — EfficientNet-B0 with `Linear(1280, 12)`, backbone frozen.
+- `ml/src/train.py` — train/val loops, checkpoint, history plot.
 
-## Important technical decisions
+## Results (this run only)
 
-- Classes: pizza, hamburger, sushi, tacos, ramen, caesar_salad, french_fries, ice_cream, pancakes, waffles, donuts, steak.
-- Split sizes: train 7200, val 1800, test 3000.
-- Batch shape: `[32, 3, 224, 224]`.
-- CPU training later. Dataset stays gitignored.
-
-## Tests performed
-
-- `python ml/src/dataset.py` → train=7200 val=1800 test=3000, batch `(32, 3, 224, 224)`.
-
-## Known limitations
-
-- No CUDA. No Biteo training yet.
-- `food-101.tar.gz` (~5 GB) still on disk.
+- Trainable params: 15,372
+- Epoch 3: train_acc=0.7031, val_acc=0.7867
+- Checkpoint: `ml/checkpoints/biteo_efficientnet_b0.pt` (gitignored)
 
 ## Next recommended task
 
-Phase 3: replace EfficientNet-B0 classifier head and train on the frozen backbone. Do not start until this loader commit is approved.
+Evaluate on the official test split: accuracy, precision, recall, F1, confusion matrix. Do not invent numbers.
